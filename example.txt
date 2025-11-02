@@ -1,0 +1,4 @@
+Hello world
+Python is amazing
+The MCP protocol is amazing
+Keyword search test line
