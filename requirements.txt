@@ -2,4 +2,5 @@ fastapi
 uvicorn
 # modelcontext-protocol
 # git+https://github.com/modelcontextprotocol/python-sdk.git
-fastmcp>=2.0.0
+fastmcp
+gradio

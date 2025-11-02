@@ -1,14 +1,30 @@
-FROM python:3.12-slim-bookworm
+FROM python:3.11-slim
+
 WORKDIR /app
+
+# Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-RUN mkdir -p /app/test_files
-EXPOSE 8000
-ENV PYTHONUNBUFFERED=1
 
-# Run the MCP server
-CMD ["python", "server.py"]
+# Copy application files
+COPY app.py .
+COPY server.py .
+
+# Create test files directory and sample file
+RUN mkdir -p test_files && \
+    echo "This is a sample file for testing.\nPython is a great programming language.\nMCP servers are useful for AI integration.\nSearch functionality is important." > test_files/sample.txt
+
+# Expose Gradio port
+EXPOSE 7860
+
+# Set environment variables for Gradio
+ENV GRADIO_SERVER_NAME="0.0.0.0"
+ENV GRADIO_SERVER_PORT=7860
+
+# Run the Gradio app
+CMD ["python", "app.py"]

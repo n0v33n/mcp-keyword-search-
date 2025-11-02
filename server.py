@@ -1,19 +1,11 @@
 import logging
 import os
 from pathlib import Path
-from typing import Optional
 from fastmcp import FastMCP
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(name)s - %(levelname)s - %(message)s',
-    handlers=[logging.StreamHandler()]
-)
-
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("file-search-mcp-server")
 
-# Initialize FastMCP server
 mcp = FastMCP(name="file-search-server")
 
 @mcp.tool()
@@ -31,7 +23,6 @@ def search_keyword_in_file(filepath: str, keyword: str) -> dict:
     logger.info(f"Searching for '{keyword}' in {filepath}")
     
     try:
-        # Check if file exists
         if not os.path.exists(filepath):
             return {
                 "success": False,
@@ -39,7 +30,6 @@ def search_keyword_in_file(filepath: str, keyword: str) -> dict:
                 "matches": []
             }
         
-        # Read file and search for keyword
         matches = []
         with open(filepath, 'r', encoding='utf-8', errors='ignore') as file:
             for line_num, line in enumerate(file, 1):
@@ -115,10 +105,6 @@ def search_keyword_in_directory(directory: str, keyword: str, file_extension: st
         }
 
 if __name__ == "__main__":
-    logger.info("Starting File Search MCP Server...")
-    try:
-        mcp.run(transport="stdio")
-    except Exception as e:
-        logger.error(f"Server error: {str(e)}")
-    finally:
-        logger.info("Server terminated")
+    logger.info("Starting File Search MCP Server with HTTP transport...")
+    # Use HTTP transport instead of STDIO for Hugging Face
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
