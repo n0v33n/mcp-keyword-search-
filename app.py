@@ -1,11 +1,12 @@
 from mcp.server.fastmcp import FastMCP
-# Initialize MCP app
+
+# Initialize MCP server
 app = FastMCP("keyword-search-server")
 
 @app.tool()
 def search_keyword(file_path: str, keyword: str):
     """
-    Search for a keyword in a text file and return matching lines.
+    Search for a keyword inside a text file and return matching lines.
     """
     try:
         with open(file_path, "r", encoding="utf-8") as f:
@@ -21,5 +22,4 @@ def search_keyword(file_path: str, keyword: str):
 
 
 if __name__ == "__main__":
-    # Run server on port 7860 (Hugging Face default)
-    app.run(host="0.0.0.0", port=7860)
+    app.run()
