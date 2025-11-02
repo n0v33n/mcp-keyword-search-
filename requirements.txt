@@ -1,3 +1,4 @@
 fastapi
 uvicorn
-modelcontext-protocol
+# modelcontext-protocol
+git+https://github.com/modelcontextprotocol/python-sdk.git
