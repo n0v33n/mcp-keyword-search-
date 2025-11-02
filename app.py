@@ -1,25 +1,26 @@
-from mcp.server.fastmcp import FastMCP
+import gradio as gr
+from server import search_keyword_in_file, search_keyword_in_directory
+import json
 
-# Initialize MCP server
-app = FastMCP("keyword-search-server")
+def search_interface(filepath, keyword, search_type="file"):
+    if search_type == "file":
+        result = search_keyword_in_file(filepath, keyword)
+    else:
+        result = search_keyword_in_directory(filepath, keyword)
+    
+    return json.dumps(result, indent=2)
 
-@app.tool()
-def search_keyword(file_path: str, keyword: str):
-    """
-    Search for a keyword inside a text file and return matching lines.
-    """
-    try:
-        with open(file_path, "r", encoding="utf-8") as f:
-            lines = f.readlines()
-    except FileNotFoundError:
-        return {"error": f"File not found: {file_path}"}
-
-    keyword_lower = keyword.lower()
-    matches = [line.strip() for line in lines if keyword_lower in line.lower()]
-    if not matches:
-        return {"message": f"No matches found for '{keyword}'"}
-    return {"matches": matches}
-
+demo = gr.Interface(
+    fn=search_interface,
+    inputs=[
+        gr.Textbox(label="File/Directory Path"),
+        gr.Textbox(label="Keyword to Search"),
+        gr.Radio(["file", "directory"], label="Search Type", value="file")
+    ],
+    outputs=gr.Textbox(label="Search Results", lines=10),
+    title="MCP File Search Server",
+    description="Search for keywords in files or directories"
+)
 
 if __name__ == "__main__":
-    app.run()
+    demo.launch()

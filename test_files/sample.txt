@@ -1,0 +1,4 @@
+This is a sample file for testing.
+Python is a great programming language.
+MCP servers are useful for AI integration.
+Search functionality is important.

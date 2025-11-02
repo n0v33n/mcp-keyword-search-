@@ -1,14 +1,14 @@
-FROM python:3.10-slim
-
+FROM python:3.12-slim-bookworm
 WORKDIR /app
-
-# Install Git first (required for pip to fetch from GitHub)
-RUN apt-get update && apt-get install -y git
-
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
 COPY . .
+RUN mkdir -p /app/test_files
+EXPOSE 8000
+ENV PYTHONUNBUFFERED=1
 
-EXPOSE 7860
+# Run the MCP server
 CMD ["python", "server.py"]
