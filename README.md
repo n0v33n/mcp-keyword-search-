@@ -9,4 +9,6 @@ license: apache-2.0
 short_description: 'This is a mcp Server which searches for the match keyword '
 ---
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+# MCP Keyword Search 
+
+This is a lightweight MCP-style keyword search API built using **FastAPI** and hosted on **Hugging Face Spaces**.
